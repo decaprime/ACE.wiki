@@ -761,7 +761,12 @@ This command teleports yourself (or the specified character) to the given longit
 void Main()
 {			
 	Assembly assembly = typeof(ACE.Server.Command.CommandHandlerAttribute).Assembly;
-	var commands = assembly.GetTypes().SelectMany(t => t.GetMethods()).SelectMany(m =>m.GetCustomAttributes(typeof(CommandHandlerAttribute))).ToList().Cast<CommandHandlerAttribute>();
+	var commands = assembly
+				.GetTypes()
+				.SelectMany(t => t.GetMethods())
+				.SelectMany(m =>m.GetCustomAttributes(typeof(CommandHandlerAttribute)))
+				.ToList()
+				.Cast<CommandHandlerAttribute>();
 	
 	var output = new StringBuilder();
 	commands = commands.OrderBy(c => c.Command).ToList();	
